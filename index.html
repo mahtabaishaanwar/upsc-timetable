@@ -114,11 +114,11 @@ RBI and monetary policy: repo, CRR, SLR, OMO, MPC
 Banking: types of banks, NPAs, IBC, priority sector
 Financial markets: money market, bonds, equity, SEBI
 Insurance, pensions, NBFCs, financial inclusion
-Union Budget 2027–28: structure and key numbers
+Union Budget: structure and terms, using the 2026–27 Budget
 Deficits, FRBM, public debt, fiscal policy
 Taxation: direct, indirect, GST
 Finance Commission, Centre–State transfers, subsidies
-Economic Survey 2026–27: key chapters and terms
+Economic Survey 2025–26: key chapters and terms
 Balance of payments, exchange rate, forex reserves
 Trade policy, WTO, IMF, World Bank, FTAs
 Agriculture: MSP, procurement, food security, credit
@@ -207,6 +207,9 @@ Groupings: G20, BRICS, SCO, QUAD, ASEAN, SAARC, BIMSTEC
 India and its neighbours, border disputes, agreements
 Reports and indices, awards, important days, places in news
 Last 8 months of current affairs: quick consolidation`)]];
+{const all=[...S1,...S2],pick=n=>all.find(x=>x[0]==n);
+S1.splice(0,S1.length,...['Polity','Modern history','Ancient and medieval history','Art and culture','Schemes, IR and current affairs'].map(pick));
+S2.splice(0,S2.length,...['Economy','Environment','Geography','Science and technology'].map(pick))}
 const flat=S=>S.flatMap(([s,t])=>t.map(x=>[s,x])),A=flat(S1),B=flat(S2);
 const Q=L(`Number system: divisibility, factors, orders of magnitude
 Number system: remainders, unit digit
@@ -266,18 +269,18 @@ polity and governance passages
 philosophy and society passages
 short passages at speed
 previous year passages`);
-const W={1:['GS1',L(`Monsoon mechanism and its changing pattern
-Earthquake and landslide risk in the Himalayas
-River interlinking: benefits and concerns
+const W={1:['GS1',L(`Integration of princely states and post-1947 consolidation
+Industrial Revolution and its effects on India
+World Wars, decolonisation, political philosophies
 1857: more than a sepoy mutiny?
 Role of social reformers in the freedom struggle
 Moderates versus Extremists
 Gandhi's mass movements compared
-Integration of princely states and post-1947 consolidation
-Industrial Revolution and its effects on India
-World Wars, decolonisation, political philosophies
+Monsoon mechanism and its changing pattern
 Bhakti movement and social change
 Temple architecture as a historical source
+Earthquake and landslide risk in the Himalayas
+River interlinking: benefits and concerns
 Revision: rewrite your two weakest GS1 answers`)],2:['GS2',L(`Basic structure doctrine and its relevance
 Balance between Fundamental Rights and Directive Principles
 Role of the Governor in Centre–State relations
@@ -291,16 +294,16 @@ NGOs, SHGs, pressure groups and development
 Health policy and universal coverage
 Education policy and learning outcomes
 Revision: rewrite your two weakest GS2 answers`)],3:['GS3',L(`Disaster management: Sendai framework and India
-Urban flooding: causes and solutions
+Jobless growth and skilling
+Inflation control: RBI and government roles
+MSP, crop diversification, farm income
 Biodiversity loss and conservation efforts
 Environmental impact assessment: gaps
+Budget: capital expenditure and growth
 Climate finance and India's net zero target
+Urban flooding: causes and solutions
 Left-wing extremism and development
 Cyber security threats and response
-Inflation control: RBI and government roles
-Budget: capital expenditure and growth
-MSP, crop diversification, farm income
-Jobless growth and skilling
 AI and semiconductors: chances for India
 Revision: rewrite your two weakest GS3 answers`)],4:['GS4 ethics',L(`Ethics and human interface: meaning, determinants
 Attitude: structure, function, influence
@@ -352,7 +355,7 @@ Half essay: culture and globalisation
 Half essay: a philosophical quote
 One full essay, 1,000–1,200 words`)]};
 const K={P1:['Polity','Constitution, Preamble, Fundamental Rights, Directive Principles, amendments'],P2:['Polity','President, PM, Parliament, Governor, State Legislature, federalism, emergency'],P3:['Polity','Courts, local bodies, constitutional and other bodies, elections'],G1:['Geography','Physical: landforms, climate, oceans, world regions'],G2:['Geography','India: rivers, soils, crops, minerals; India and world maps'],M1:['Modern history','1707 to 1905: expansion, policies, 1857, reformers'],M2:['Modern history','1905 to 1947: Gandhi, movements, Acts, Partition'],E1:['Economy','National income, inflation, money, RBI, banking, markets'],E2:['Economy','Budget, tax, trade, agriculture, industry, Economic Survey'],V1:['Environment','Ecology, biodiversity, species, protected areas'],V2:['Environment','Pollution, climate change, conventions, laws, bodies'],A1:['Ancient history','Indus, Vedic, Buddhism and Jainism, Mauryas, Guptas'],A2:['Medieval history','Cholas, Sultanate, Vijayanagara, Mughals, Bhakti and Sufi'],C:['Art and culture','Architecture, sculpture, painting, music, dance, UNESCO sites'],S:['Science and technology','Biology, biotech, space, defence, computing, energy'],X:['Schemes and IR','Schemes, groupings, reports, places in news']};
-const RD=[['Round 1',82,'P1 P2|P3 G1|G2 M1|M2 V1|E1 E2|V2 A1|A2 C|S|X','Notes and underlined lines in books. Make a one-page sheet for each topic.'],['Round 2',92,'P1|G1|P2|G2|P3|M1|V1|M2|V2|E1|E2|A1|A2|C|S|X','Read notes in full, then redo previous year questions.'],['Round 3',108,'P1 P2|P3|G1|G2|M1|M2|E1|E2|V1|V2|A1 A2|C|S|X','One-page sheets first. Open notes only for what you forgot.'],['Round 4',122,'P1 P2|P3 M1|M2|G1 G2|E1|E2|V1 V2|A1 A2|C X|S','One-page sheets, error notebook, and option-by-option elimination practice.'],['Round 5',132,'P1 P2|P3 M1|M2 A1|G1 G2|E1 E2|V1 V2|A2 C|S X','Fast recall from one-page sheets only.']];
+const RD=[['Round 1',82,'P1 P2|P3 E1|E2 M1|M2 A1|A2 C|V1 V2|G1 G2|S|X','Notes and underlined lines in books. Make a one-page sheet for each topic.'],['Round 2',92,'P1|E1|P2|E2|P3|M1|M2|A1|A2|C|V1|V2|G1|G2|S|X','Read notes in full, then redo previous year questions.'],['Round 3',108,'P1 P2|P3|E1|E2|M1|M2|A1 A2|C|V1|V2|G1|G2|S|X','One-page sheets first. Open notes only for what you forgot.'],['Round 4',122,'P1 P2|P3 E1|E2|M1 M2|A1 A2|C V1|V2|G1 G2|S|X','One-page sheets, error notebook, and option-by-option elimination practice.'],['Round 5',132,'P1 P2|P3 E1|E2 M1|M2 A1|A2 C|V1 V2|G1 G2|S X','Fast recall from one-page sheets only.']];
 RD.forEach(r=>r[2]=r[2].split('|').map(x=>x.split(' ')));
 const CA='May 2026,June 2026,July 2026,August 2026,September 2026,October 2026,November 2026,December 2026,January 2027,February 2027,March 2027,April 2027'.split(',');
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MN='January,February,March,April,May,June,July,August,September,October,November,December'.split(',');
@@ -361,6 +364,7 @@ const T={S:'Sectional GS test (50 questions)',F:'Full GS test (100 questions)',C
 let ti=0,q=0,r=0,c=0,mock=0;const wc={},D=[];
 for(let i=0;i<=144;i++){
  const w=dt(i).getUTCDay(),d={i,w,tests:[],free:i>=33&&i<=141&&w>0&&w<5};
+ if(i==37)d.up='Union Budget 2027–28: key numbers and new schemes';if(i==38)d.up='Economic Survey 2026–27: key chapters and terms';
  if(i<=90){const n=wc[w]=(wc[w]??-1)+1;d.aw=W[w][0]+': '+W[w][1][n];
   const u=Math.floor((i%40)/4)+1,p=i<40?'Paper I':'Paper II';
   d.opt=i<80?p+', unit '+u+' of 10: '+['read the first half','read the second half','make short notes','write 2 previous year answers'][i%4]:i<85?'Revise Paper I, units '+((i-80)*2+1)+' and '+((i-80)*2+2):i<90?'Revise Paper II, units '+((i-85)*2+1)+' and '+((i-85)*2+2):'Previous year questions from your weakest units'}
@@ -386,7 +390,7 @@ const slots=d=>{const j=x=>x.join(': '),t=why(d),rc='Recall yesterday’s target
   return[[feb?'8:00–10:00':'9:00–11:00','Weekly revision, subject 1',d.a[1]],[feb?'10:30–12:30':'11:15–1:15','Weekly revision, subject 2',d.b[1]],['2:30–4:30','CSAT mock',t[0]],['5:00–6:00','Optional',d.opt],['6:15–7:15','Answer writing',d.aw],[feb?'8:30–9:30':'8:00–9:00','Check the CSAT test',d.cs],[feb?'10:00–11:00':'9:15–10:15','Current affairs','Revise this week’s news notes; update the error notebook'],...(feb?[['11:30–1:00','Practice','40 previous year questions on this week’s topics']]:[])]}
  if(d.i<=81&&d.free)return[Q0,F0,['3:00–5:00',d.a[0],d.a[1]],['5:15–7:00',d.b[0],d.b[1]],['7:30–8:30','Optional',d.opt],['9:00–10:00','Answer writing',aw2],['10:15–11:15','CSAT',d.cs],['11:30–12:15','Practice','30 questions on today’s two topics'],['12:15–1:00','Same-day revision','Short notes on both topics from memory']];
  const pr=t.length?['8:30–10:00','Mock test and checking',t[0]]:['8:30–10:00','Practice','40 previous year questions on today’s two topics; short notes'],sd='Write key points of both topics from memory';
- if(d.i<=81)return feb?[['8:00–8:30','Quick revision',rc],['8:30–9:30','Newspaper','Note 5 points for prelims and 1 for mains'],['10:00–12:00',d.a[0],d.a[1]],['1:00–3:00',d.b[0],d.b[1]],['3:30–4:30','CSAT',d.cs],['5:00–6:00','Optional',d.opt],['6:15–7:15','Answer writing',aw2],pr,['10:30–11:45','Backlog','Targets missed from Monday to Thursday'],['12:15–1:00','Same-day revision',sd]]:[['9:00–9:30','Quick revision',d.i?rc:'Set up notebooks: notes, errors, current affairs'],['9:30–11:30',d.a[0],d.a[1]],['11:45–12:45','Newspaper','Note 5 points for prelims and 1 for mains'],['1:30–3:30',d.b[0],d.b[1]],['3:45–4:45','CSAT',d.cs],['5:15–6:15','Optional',d.opt],['6:30–7:30','Answer writing',aw2],pr,['10:15–10:45','Same-day revision',sd]];
+ if(d.i<=81)return feb?[['8:00–8:30','Quick revision',rc],['8:30–9:30','Newspaper','Note 5 points for prelims and 1 for mains'],['10:00–12:00',d.a[0],d.a[1]],['1:00–3:00',d.b[0],d.b[1]],['3:30–4:30','CSAT',d.cs],['5:00–6:00','Optional',d.opt],['6:15–7:15','Answer writing',aw2],pr,d.up?['10:30–11:45','Economy update',d.up]:['10:30–11:45','Backlog','Targets missed from Monday to Thursday'],['12:15–1:00','Same-day revision',sd]]:[['9:00–9:30','Quick revision',d.i?rc:'Set up notebooks: notes, errors, current affairs'],['9:30–11:30',d.a[0],d.a[1]],['11:45–12:45','Newspaper','Note 5 points for prelims and 1 for mains'],['1:30–3:30',d.b[0],d.b[1]],['3:45–4:45','CSAT',d.cs],['5:15–6:15','Optional',d.opt],['6:30–7:30','Answer writing',aw2],pr,['10:15–10:45','Same-day revision',sd]];
  const b1=j(d.bl[0]),b2=d.bl[1]?d.bl.slice(1).map(j).join('; '):'Second reading and previous year questions: '+d.bl[0][0].replace(/^[A-Z](?=[a-z])/,x=>x.toLowerCase());
  if(d.i<92){if(!d.w)return[Q0,['9:30–11:00','Mock test and checking',t[0]],['11:15–1:30','Revision',b1],['2:30–4:30','CSAT mock',t[1]],['5:00–6:00','Optional',d.opt],['6:15–7:15','Answer writing',d.aw],['8:30–9:30','Check the CSAT test',d.cs],['10:00–12:00','Revision',b2],E];
   return d.free?[Q0,F0,['3:00–5:30','Revision',b1],['5:45–7:15','Revision',b2],...(d.opt?[['7:45–8:45','Optional',d.opt],['9:15–10:15','Answer writing',aw2]]:[['7:45–10:15','Backlog','One-page sheets still pending']]),['10:30–12:00','Mock test and checking',t[0]],['12:15–1:00','CSAT',d.cs]]:[['8:00–10:30','Revision',b1],['11:00–1:00','Revision',b2],['2:00–3:00','CSAT',d.cs],['3:30–5:00','Mock test and checking',t[0]],['5:30–6:30','Optional',d.opt],['6:45–7:45','Answer writing',aw2],['9:00–10:00','Current affairs','This week’s news notes'],['10:30–12:00','Weak areas','Topics you could not recall today'],E]}
@@ -415,7 +419,7 @@ const wk=[];D.slice(0,142).forEach(d=>{const type=d.i<=81?0:1;let g=wk[wk.length
 const now=new Date(),ti0=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,30))/864e5),start=Math.max(0,Math.min(144,ti0));
 const cell=x=>`<b>${x[0]}:</b> ${x[1]}`;
 $('weeks').innerHTML=wk.map(g=>{const f=g.d[0].i,l=g.d[g.d.length-1].i,op=start>=f&&start<=l;const hd=g.type?['Date','Revise','Mock test','CSAT',f<91?'Answer writing and optional':'Current affairs']:['Date','GS subject 1','GS subject 2','CSAT','Answer writing','Optional','Mock test'];
- return`<details${op?' open':''}><summary>${sh(f)} to ${sh(l)} <span>· ${[...new Set(g.d.map(phase))].join(', ')}</span></summary><div class="scroll"><table class="stack"><thead><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${g.d.map(d=>{const v=g.type?[d.bl.map(cell).join('<br>'),why(d).join('<br>'),d.cs,d.aw?d.aw+'<br>'+d.opt:d.ca||'Backlog']:[cell(d.a),cell(d.b),d.cs,d.aw,d.opt,why(d).join('<br>')||'None'];return'<tr>'+[DN[d.w].slice(0,3)+' '+sh(d.i),...v].map((x,k)=>`<td data-l="${hd[k]}">${x}</td>`).join('')+'</tr>'}).join('')}</tbody></table></div></details>`}).join('');
+ return`<details${op?' open':''}><summary>${sh(f)} to ${sh(l)} <span>· ${[...new Set(g.d.map(phase))].join(', ')}</span></summary><div class="scroll"><table class="stack"><thead><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${g.d.map(d=>{const v=g.type?[d.bl.map(cell).join('<br>'),why(d).join('<br>'),d.cs,d.aw?d.aw+'<br>'+d.opt:d.ca||'Backlog']:[cell(d.a),cell(d.b)+(d.up?'<br>'+cell(['Economy update',d.up]):''),d.cs,d.aw,d.opt,why(d).join('<br>')||'None'];return'<tr>'+[DN[d.w].slice(0,3)+' '+sh(d.i),...v].map((x,k)=>`<td data-l="${hd[k]}">${x}</td>`).join('')+'</tr>'}).join('')}</tbody></table></div></details>`}).join('');
 $('all').onclick=e=>{const a=[...document.querySelectorAll('#weeks details')],o=a.some(x=>!x.open);a.forEach(x=>x.open=o);e.target.textContent=o?'Close all weeks':'Open all weeks'};
 const sub=(S,k)=>S.map(([s,t])=>{const x=D.filter(d=>d[k]&&d.w&&d[k][0]==s);return`<details><summary>${s} <span>· ${sh(x[0].i)} to ${sh(x[x.length-1].i)}, ${t.length} days</span></summary><ul class="tl">${x.map(d=>`<li><i>${sh(d.i)}</i>${d[k][1]}</li>`).join('')}</ul></details>`}).join('');
 const cs=(n,re)=>{const x=D.filter(d=>d.i<82&&d.cs.startsWith(n));return`<details><summary>CSAT ${re} <span>· ${x.length} days</span></summary><ul class="tl">${x.map(d=>`<li><i>${sh(d.i)}</i>${d.cs.replace(n+': ','')}</li>`).join('')}</ul></details>`};
