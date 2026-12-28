@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>UPSC 2027 timetable</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#191416);--ink:light-dark(#1d1a1c,#f4eaed);--mute:light-dark(#66595e,#bfaeb4);--pink:light-dark(#c2185b,#ff86b0);--wash:light-dark(#fdeaf1,#2d1d24);--line:light-dark(#efb4ca,#5d3444);--fill:light-dark(#1d1a1c,#f4eaed);--on:light-dark(#fff,#191416)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band>*{max-width:1240px;margin-inline:auto}
+.wash{background:var(--wash)}
+h1{font-size:clamp(32px,4.5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:700}
+h2{font-size:26px;line-height:1.15;margin:0 0 10px}h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:22px}
+.cal{border:2px solid var(--pink);padding:14px;align-self:start}
+.mon{margin-bottom:12px}.mon b{display:block;color:var(--pink);font-size:14px;margin-bottom:3px}
+.g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.g span{font-size:13px;color:var(--mute);text-align:center}
+button{font:inherit;cursor:pointer;color:inherit}
+.g button{height:34px;border:1.5px solid var(--line);border-radius:18px;background:none;font-size:14px;padding:0}
+.g .t{background:var(--wash);border-color:var(--pink)}
+.g [aria-pressed=true]{background:var(--fill);color:var(--on);border-color:var(--fill);font-weight:700}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.nav button,.all{min-height:44px;padding:0 16px;border:1.5px solid var(--pink);background:none;border-radius:22px;font-weight:600}
+#day h2{margin-bottom:2px}#day .s{color:var(--mute)}
+.slot{display:grid;grid-template-columns:132px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid var(--line)}
+.slot time{font-weight:600;font-variant-numeric:tabular-nums;font-size:15px}
+.slot b{display:block;color:var(--pink);font-size:14px}
+.slot.free{color:var(--mute);background:var(--wash);padding-inline:8px;margin-inline:-8px}
+.note{background:var(--pink);color:var(--bg);padding:8px 12px;font-weight:600;margin-bottom:10px;max-width:none}
+.facts{display:flex;flex-wrap:wrap;gap:8px 36px}.facts strong{font-size:32px;line-height:1.1;display:block;color:var(--pink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--pink);font-weight:600}th,td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+details{border-top:2px solid var(--pink)}summary{min-height:44px;padding:10px 0;font-weight:600;cursor:pointer}summary span{color:var(--mute);font-weight:400}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 36px}
+ol,ul{margin:0 0 16px;padding-left:20px}li{margin-bottom:4px}.tl{list-style:none;padding:0;font-size:15px}.tl li{display:grid;grid-template-columns:64px minmax(0,1fr)}.tl i{font-style:normal;color:var(--pink);font-weight:600}
+@media(max-width:820px){.main{grid-template-columns:minmax(0,1fr)}#day{order:-1}}
+@media(max-width:700px){.slot{grid-template-columns:96px minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--pink)}}
+</style>
+</head>
+<body>
+<div class="band">
+<div><h1>UPSC Prelims 2027 timetable</h1><p>30 December 2026 to 20 May 2027, with a target for every day. Prelims is on Sunday 23 May 2027. Pick a date.</p></div>
+<div class="main"><div class="cal" id="cal"></div><section id="day" aria-live="polite"></section></div>
+</div>
+<div class="band wash"><div><h2>Revision and mock tests</h2><div class="facts" id="facts"></div><br>
+<div class="scroll"><table class="stack"><thead><tr><th>Round</th><th>Dates</th><th>How to revise</th></tr></thead><tbody id="rounds"></tbody></table></div><br>
+<p>A sectional test has 50 questions in 1 hour on that day's subjects. A full GS test has 100 questions in 2 hours. A full CSAT test has 80 questions in 2 hours. All three count as mocks. Spend about as long checking a test as writing it, and copy every mistake into one error notebook.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Period</th><th>Sectional GS</th><th>Full GS</th><th>CSAT</th><th>Total</th></tr></thead><tbody id="mocks"></tbody></table></div></div></div>
+<div class="band"><div><h2>Full timetable, week by week</h2><p><button class="all" id="all">Open all weeks</button></p><div id="weeks"></div></div></div>
+<div class="band wash"><div><h2>By subject and topic</h2><p>Dates show when you study each topic for the first time.</p><div class="two" id="subs"></div></div></div>
+<div class="band"><div><h2>Syllabus check</h2><div class="scroll"><table class="stack"><thead><tr><th>UPSC heading</th><th>Where it is in this plan</th></tr></thead><tbody id="syl"></tbody></table></div><br><h2>How to use it</h2><ul>
+<li>From 1 February to 20 May, Monday to Thursday, 9 am to 3 pm has no study. Study runs from 9 am to 11:59 pm until 31 January, and from 8 am to 1 am from 1 February.</li><li>GS Paper I starts at 9:30 am. From 10 May, skip the last slot and sleep earlier each night, so that you are fresh by 9 am on exam day.</li>
+<li>Optional and answer writing get one hour each, every day until 30 March. They stop from 31 March so that April and May go to revision and mocks.</li>
+<li>If you miss a target, do it on Friday or Saturday evening, or on 31 March. Do not push the whole plan back.</li>
+<li>CSAT needs 33% to qualify. If you score below 80 out of 200 in two tests in a row, add 30 minutes of CSAT daily.</li>
+<li>If your GS scores stay flat, take fewer new tests and spend longer on your error notebook. Checking matters more than the count.</li>
+<li>Books: NCERTs 6 to 12; Laxmikanth (polity); Spectrum (modern history); GC Leong and an atlas (geography); one economy book, plus the Economic Survey and Budget; Shankar IAS (environment); Nitin Singhania (art and culture); one monthly current affairs magazine; previous year papers for the last 10 years.</li></ul></div></div>
+<script>
+{
+const L=s=>s.trim().split('\n').map(x=>x.trim());
+const S1=[['Polity',L(`Making of the Constitution, Acts from 1773 to 1947, salient features
+Preamble, Union and its territory (Art 1–4), citizenship (Art 5–11)
+Fundamental Rights I: Art 12–18, equality
+Fundamental Rights II: Art 19–24, freedoms and exploitation
+Fundamental Rights III: Art 25–35, religion, minorities, writs
+Directive Principles and Fundamental Duties
+Amendment process, basic structure, landmark cases
+Federal and parliamentary systems, Centre–State relations
+Inter-State relations and emergency provisions
+President and Vice-President: election, powers, veto, ordinance
+Prime Minister, Council of Ministers, Cabinet, Attorney General
+Parliament I: composition, sessions, Speaker, motions
+Parliament II: bills, budget process, committees, privileges
+Governor, Chief Minister and State Legislature
+Supreme Court: jurisdiction, judicial review, PIL
+High Courts, subordinate courts, tribunals, Lok Adalats
+Panchayati Raj, 73rd Amendment, PESA
+Municipalities, 74th Amendment, Union Territories, Scheduled Areas
+Constitutional bodies I: ECI, UPSC, Finance Commission, CAG
+Constitutional bodies II: GST Council, SC, ST and OBC commissions
+Non-constitutional bodies: NITI Aayog, NHRC, CIC, CVC, Lokpal
+Elections, RPA, anti-defection, rights issues, public policy, full polity previous year questions`)],
+['Modern history',L(`Decline of the Mughals, rise of regional states, arrival of Europeans
+British expansion: Bengal, Mysore, Marathas, Punjab
+Administrative, land revenue and judicial policies
+Economic impact of British rule, drain of wealth
+Revolt of 1857: causes, centres, leaders, results
+Tribal, peasant and civil uprisings
+Socio-religious reform movements
+Press, education, civil services, Governors-General and Viceroys
+Early Congress and Moderates, 1885–1905
+Swadeshi movement, Extremists, Surat split, 1905–1914
+First World War, Home Rule, Lucknow Pact, revolutionaries
+Gandhi's early satyagrahas, Rowlatt, Khilafat and Non-Cooperation
+Swarajists, Simon Commission, Nehru Report, second revolutionary phase
+Civil Disobedience, Round Tables, Poona Pact, 1935 Act
+Cripps, Quit India, INA, Cabinet Mission
+Mountbatten Plan, Partition, personalities, full previous year questions`)],
+['Economy',L(`National income: GDP, GNP, GVA, real and nominal, deflator
+Sustainable development, SDGs, HDI, poverty, inequality, inclusion
+Unemployment, labour codes, demography, skilling
+Inflation: CPI, WPI, causes and control
+Money: supply, functions, multiplier, digital payments, CBDC
+RBI and monetary policy: repo, CRR, SLR, OMO, MPC
+Banking: types of banks, NPAs, IBC, priority sector
+Financial markets: money market, bonds, equity, SEBI
+Insurance, pensions, NBFCs, financial inclusion
+Union Budget 2027–28: structure and key numbers
+Deficits, FRBM, public debt, fiscal policy
+Taxation: direct, indirect, GST
+Finance Commission, Centre–State transfers, subsidies
+Economic Survey 2026–27: key chapters and terms
+Balance of payments, exchange rate, forex reserves
+Trade policy, WTO, IMF, World Bank, FTAs
+Agriculture: MSP, procurement, food security, credit
+Industry: PLI, MSME, infrastructure, PPP models
+Services, energy, logistics, start-ups, FDI
+Planning, land reforms, LPG reforms, full economy previous year questions`)],
+['Science and technology',L(`Physics in daily life: light, sound, electricity, nuclear basics
+Chemistry in daily life: metals, fuels, polymers, fertilisers
+Biology I: cell, nutrition, human body systems
+Biology II: diseases, vaccines, immunity, antibiotics
+Biotechnology: DNA, RNA, CRISPR, GM crops, stem cells
+Space I: orbits, launch vehicles, satellites, NavIC
+Space II: Chandrayaan, Aditya-L1, Gaganyaan, world missions
+Defence: missiles, aircraft, submarines, exercises
+Computing: AI, quantum, semiconductors, blockchain
+Communication: 5G, 6G, IoT, cyber security, data protection
+Nuclear and new energy: reactors, hydrogen, batteries, nanotechnology
+Health technology, IPR, awards, full science previous year questions`)]];
+const S2=[['Geography',L(`Universe, solar system, latitude, longitude, time zones
+Earth's interior, rocks, plate tectonics
+Earthquakes, volcanoes, folding and faulting
+Landforms: river, glacial, wind, karst, coastal
+Atmosphere: structure, insolation, temperature
+Pressure belts, winds, jet streams
+Clouds, rainfall, cyclones, fronts
+Oceans: relief, temperature, salinity, currents, tides
+World climate regions and natural vegetation
+Soils, biomes and world agriculture
+India: location, physiography, Himalayas
+India: Northern Plains, Peninsula, coasts, islands
+Indian rivers I: Indus, Ganga, Brahmaputra systems
+Indian rivers II: peninsular rivers, lakes, interlinking
+Indian monsoon, seasons, El Niño, IOD
+Indian soils and natural vegetation
+Indian agriculture: crops, irrigation, cropping patterns
+Minerals and energy resources of India and the world
+Industries, transport, ports, waterways
+Population, migration, urbanisation, tribes
+Map work: India passes, dams, peaks, cities
+Map work: world seas, straits, conflict areas; full previous year questions`)],
+['Environment',L(`Ecology basics: ecosystem, food chain, energy flow, pyramids
+Biogeochemical cycles, succession, species interactions
+Terrestrial ecosystems: forests, grasslands, deserts
+Aquatic ecosystems: wetlands, mangroves, corals, estuaries
+Biodiversity: levels, hotspots, threats, IUCN Red List
+Indian fauna in news: mammals, birds, reptiles, habitats
+Indian flora, invasive species, medicinal plants
+National parks, sanctuaries, tiger and elephant reserves
+Biosphere reserves, Ramsar sites, conservation projects
+Pollution: air, water, soil, noise, plastic, e-waste
+Climate change: greenhouse gases, carbon markets, sinks
+UNFCCC, Kyoto, Paris Agreement, latest COP results
+CBD, CITES, CMS, Ramsar, Montreal, Basel, Stockholm
+Indian laws: Wildlife, Forest, Environment, Biodiversity Acts
+Bodies: NGT, CPCB, NTCA, NBA; EIA and CRZ rules
+Sustainable farming, renewable energy, full environment previous year questions`)],
+['Ancient and medieval history',L(`Stone Age, Chalcolithic sites, sources of history
+Indus Valley Civilisation: sites, features, decline
+Vedic Age: society, polity, literature
+Mahajanapadas, rise of Magadha, foreign invasions
+Buddhism and Jainism: teachings, councils, sects
+Mauryan Empire: Ashoka, edicts, administration
+Post-Mauryan: Sungas, Satavahanas, Kushanas, Sangam age
+Guptas and Vakatakas: polity, science, literature
+Harsha, Pallavas, Chalukyas, Rashtrakutas
+Cholas, Palas, Pratiharas, Rajput states
+Delhi Sultanate: dynasties, administration, economy
+Vijayanagara, Bahmani and provincial kingdoms
+Mughals: Babur to Aurangzeb, mansabdari, land revenue
+Marathas, Bhakti and Sufi saints, full previous year questions`)],
+['Art and culture',L(`Architecture I: Indus, Mauryan pillars, stupas, caves
+Architecture II: Nagara, Dravida and Vesara temples
+Architecture III: Indo-Islamic, Mughal, colonial
+Sculpture: Gandhara, Mathura, Amaravati, bronzes
+Painting: murals, miniatures, folk styles
+Music: Hindustani, Carnatic, folk, instruments
+Dance: eight classical forms and folk dances
+Theatre, puppetry, martial arts, festivals
+Languages, literature, schools of philosophy
+UNESCO sites, GI tags, crafts, full culture previous year questions`)],
+['Schemes, IR and current affairs',L(`Schemes I: agriculture, rural development, food
+Schemes II: health, education, women and children
+Schemes III: labour, industry, energy, urban, tribal
+UN system, UNSC, specialised agencies
+Groupings: G20, BRICS, SCO, QUAD, ASEAN, SAARC, BIMSTEC
+India and its neighbours, border disputes, agreements
+Reports and indices, awards, important days, places in news
+Last 8 months of current affairs: quick consolidation`)]];
+const flat=S=>S.flatMap(([s,t])=>t.map(x=>[s,x])),A=flat(S1),B=flat(S2);
+const Q=L(`Number system: divisibility, factors, orders of magnitude
+Number system: remainders, unit digit
+LCM and HCF
+Fractions, decimals, simplification
+Percentages I: basics
+Percentages II: successive change
+Ratio and proportion
+Averages
+Mixtures and alligation
+Profit, loss and discount
+Simple and compound interest
+Time and work
+Pipes and cisterns
+Speed, time and distance
+Trains, boats and streams
+Permutations and combinations
+Probability
+Linear and quadratic equations
+Mensuration: area and perimeter
+Mensuration: volume; basic geometry
+Data interpretation: tables and bars
+Data interpretation: pies and lines
+Mixed quant from previous papers`);
+const R=L(`Number and letter series
+Coding and decoding
+Analogy and odd one out
+Blood relations
+Directions and distance
+Ranking and order
+Linear seating
+Circular seating
+Syllogism I: two statements
+Syllogism II: three statements
+Venn diagrams
+Clocks
+Calendars
+Cubes and dice
+Statement and conclusion
+Statement and assumption
+Statement and argument
+Course of action and problem solving
+Data sufficiency
+Decision making, interpersonal and communication skills
+Puzzles: grids and floors
+Input–output and missing numbers
+Mixed reasoning from previous papers`);
+const C=L(`main idea of a passage
+inference questions
+assumption questions
+“most logical message” questions
+tone and purpose
+elimination of extreme options
+economy passages
+environment passages
+polity and governance passages
+philosophy and society passages
+short passages at speed
+previous year passages`);
+const W={1:['GS1',L(`Monsoon mechanism and its changing pattern
+Earthquake and landslide risk in the Himalayas
+River interlinking: benefits and concerns
+1857: more than a sepoy mutiny?
+Role of social reformers in the freedom struggle
+Moderates versus Extremists
+Gandhi's mass movements compared
+Integration of princely states and post-1947 consolidation
+Industrial Revolution and its effects on India
+World Wars, decolonisation, political philosophies
+Bhakti movement and social change
+Temple architecture as a historical source
+Revision: rewrite your two weakest GS1 answers`)],2:['GS2',L(`Basic structure doctrine and its relevance
+Balance between Fundamental Rights and Directive Principles
+Role of the Governor in Centre–State relations
+Declining productivity of Parliament
+Judicial activism versus overreach; pendency
+Local bodies: funds, functions, functionaries
+Election Commission: independence and reforms
+Civil services in a democracy
+E-governance and digital divide
+NGOs, SHGs, pressure groups and development
+Health policy and universal coverage
+Education policy and learning outcomes
+Revision: rewrite your two weakest GS2 answers`)],3:['GS3',L(`Disaster management: Sendai framework and India
+Urban flooding: causes and solutions
+Biodiversity loss and conservation efforts
+Environmental impact assessment: gaps
+Climate finance and India's net zero target
+Left-wing extremism and development
+Cyber security threats and response
+Inflation control: RBI and government roles
+Budget: capital expenditure and growth
+MSP, crop diversification, farm income
+Jobless growth and skilling
+AI and semiconductors: chances for India
+Revision: rewrite your two weakest GS3 answers`)],4:['GS4 ethics',L(`Ethics and human interface: meaning, determinants
+Attitude: structure, function, influence
+Aptitude and foundational values of civil services
+Emotional intelligence in administration
+Moral thinkers: Gandhi, Kant, Aristotle
+Public service values and ethical dilemmas
+Conscience, laws, rules as sources of guidance
+Probity in governance: RTI, codes of conduct, citizens’ charters
+Corruption: causes and remedies
+Case study: conflict of interest
+Case study: pressure from seniors
+Case study: disaster relief priorities
+Revision: two full case studies in 40 minutes`)],5:['GS1 society and geography',L(`Diversity of India: unity and stress
+Caste in modern India
+Women's organisations and women's issues
+Population ageing and the demographic dividend
+Urbanisation: slums, transport, water
+Globalisation and Indian society
+Communalism, regionalism, secularism
+Social empowerment of weaker sections
+Tribal issues and displacement
+Location of industries
+Water stress and resource distribution
+Changes in the cryosphere and sea level
+Revision: two mixed questions from last year's paper`)],6:['GS2 and GS3 mixed',L(`India and its neighbours
+India–US relations and the Indian diaspora
+India–China: border and trade
+Indian Ocean strategy
+UN reform and India's claim
+Border management and security forces
+Food processing and supply chains
+Infrastructure and PPP
+Money laundering and organised crime
+Social media and internal security
+Space sector reforms
+Welfare schemes: targeting and leakage
+Revision: two mixed questions from last year's paper`)],0:['Essay',L(`Outline: “Wisdom finds truth”
+Outline: education and values
+Write introduction and conclusion: technology and humanity
+Outline: women and development
+Half essay: climate justice
+Half essay: democracy and dissent
+Full outline: a philosophical quote
+Half essay: economic growth and equality
+Half essay: science and society
+Full outline: youth and nation building
+Half essay: culture and globalisation
+Half essay: a philosophical quote
+One full essay, 1,000–1,200 words`)]};
+const K={P1:['Polity','Constitution, Preamble, Fundamental Rights, Directive Principles, amendments'],P2:['Polity','President, PM, Parliament, Governor, State Legislature, federalism, emergency'],P3:['Polity','Courts, local bodies, constitutional and other bodies, elections'],G1:['Geography','Physical: landforms, climate, oceans, world regions'],G2:['Geography','India: rivers, soils, crops, minerals; India and world maps'],M1:['Modern history','1707 to 1905: expansion, policies, 1857, reformers'],M2:['Modern history','1905 to 1947: Gandhi, movements, Acts, Partition'],E1:['Economy','National income, inflation, money, RBI, banking, markets'],E2:['Economy','Budget, tax, trade, agriculture, industry, Economic Survey'],V1:['Environment','Ecology, biodiversity, species, protected areas'],V2:['Environment','Pollution, climate change, conventions, laws, bodies'],A1:['Ancient history','Indus, Vedic, Buddhism and Jainism, Mauryas, Guptas'],A2:['Medieval history','Cholas, Sultanate, Vijayanagara, Mughals, Bhakti and Sufi'],C:['Art and culture','Architecture, sculpture, painting, music, dance, UNESCO sites'],S:['Science and technology','Biology, biotech, space, defence, computing, energy'],X:['Schemes and IR','Schemes, groupings, reports, places in news']};
+const RD=[['Round 1',82,'P1 P2|P3 G1|G2 M1|M2 V1|E1 E2|V2 A1|A2 C|S|X','Notes and underlined lines in books. Make a one-page sheet for each topic.'],['Round 2',92,'P1|G1|P2|G2|P3|M1|V1|M2|V2|E1|E2|A1|A2|C|S|X','Read notes in full, then redo previous year questions.'],['Round 3',108,'P1 P2|P3|G1|G2|M1|M2|E1|E2|V1|V2|A1 A2|C|S|X','One-page sheets first. Open notes only for what you forgot.'],['Round 4',122,'P1 P2|P3 M1|M2|G1 G2|E1|E2|V1 V2|A1 A2|C X|S','One-page sheets, error notebook, and option-by-option elimination practice.'],['Round 5',132,'P1 P2|P3 M1|M2 A1|G1 G2|E1 E2|V1 V2|A2 C|S X','Fast recall from one-page sheets only.']];
+RD.forEach(r=>r[2]=r[2].split('|').map(x=>x.split(' ')));
+const CA='May 2026,June 2026,July 2026,August 2026,September 2026,October 2026,November 2026,December 2026,January 2027,February 2027,March 2027,April 2027'.split(',');
+const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MN='January,February,March,April,May,June,July,August,September,October,November,December'.split(',');
+const dt=i=>new Date(Date.UTC(2026,11,30+i)),sh=i=>dt(i).getUTCDate()+' '+MN[dt(i).getUTCMonth()].slice(0,3);
+const T={S:'Sectional GS test (50 questions)',F:'Full GS test (100 questions)',C:'Full CSAT test (80 questions)',H:'Half CSAT test (40 questions)'};
+let ti=0,q=0,r=0,c=0,mock=0;const wc={},D=[];
+for(let i=0;i<=144;i++){
+ const w=dt(i).getUTCDay(),d={i,w,tests:[],free:i>=33&&i<=141&&w>0&&w<5};
+ if(i<=90){const n=wc[w]=(wc[w]??-1)+1;d.aw=W[w][0]+': '+W[w][1][n];
+  const u=Math.floor((i%40)/4)+1,p=i<40?'Paper I':'Paper II';
+  d.opt=i<80?p+', unit '+u+' of 10: '+['read the first half','read the second half','make short notes','write 2 previous year answers'][i%4]:i<85?'Revise Paper I, units '+((i-80)*2+1)+' and '+((i-80)*2+2):i<90?'Revise Paper II, units '+((i-85)*2+1)+' and '+((i-85)*2+2):'Previous year questions from your weakest units'}
+ if(i<=81){
+  if(w){d.a=A[ti];d.b=B[ti];ti++;d.cs=w==1||w==3?'Quant: '+Q[q++]+', 25 questions':w==2||w==4?'Reasoning: '+R[r++]+', 25 questions':'Reading: '+C[c++%12]+', 6 passages';if(w==6)d.tests=['S']}
+  else{const wk=D.slice(-6).filter(x=>x.a),f=k=>[...new Set(wk.map(x=>x[k][0]))].join(' and ')+': everything from '+sh(wk[0].i)+' to '+sh(i-1);d.a=['Weekly revision',f('a')];d.b=['Weekly revision',f('b')];d.tests=i>=67?['F','C']:[i<33?'H':'C'];d.cs='Test today; redo every wrong question'}
+ }else if(i<=141){
+  const rd=RD.find(x=>i>=x[1]&&i<x[1]+x[2].length);
+  if(rd){d.rd=rd[0];d.bl=rd[2][i-rd[1]].map(k=>K[k])}
+  else if(i==91){d.rd='Catch-up day';d.bl=[['Backlog','Finish every pending topic and one-page sheet'],['Error notebook','Reread all mistakes since January']]}
+  else if(i==140){d.rd='Final check';d.bl=[['Error notebook','All mistakes from every mock'],['Facts','Articles, parks, species, maps']]}
+  else{d.rd='Final check';d.bl=[['Current affairs','Schemes, reports, places in news'],['Facts','Dates, Acts, economic terms, formulas']]}
+  d.tests=i<92?(w?['S']:['S','C']):i==140?['F']:i==141?['S']:({1:['S'],2:['F'],3:['S','C'],4:['F'],5:['S','C'],6:['S'],0:['F','C']})[w];
+  d.cs=d.tests.includes('C')?'Test today; redo every wrong question':['15 quant questions','15 reasoning questions','4 reading passages'][i%3];
+  if(i>=92)d.ca=CA[(i-92)%(i<122?11:12)]+' current affairs'
+ }
+ d.from=mock+1;d.tests.forEach(()=>mock++);d.to=mock;D.push(d)}
+const why=d=>d.tests.map((t,k)=>'Mock '+(d.from+k)+': '+T[t]+(t=='S'?' on '+(d.a?'this week’s topics':d.i==91||d.i==141?'mixed subjects':d.bl.map(b=>b[0]).filter((x,j,a)=>a.indexOf(x)==j).join(' and ').toLowerCase().replace(/\bir\b/,'IR')):''));
+const slots=d=>{const j=x=>x.join(': '),t=why(d),rc='Recall yesterday’s targets without notes',err='Copy every mistake into the error notebook',F0=['9:00–3:00','Free','No study'],Q0=['8:00–9:00','Quick revision',rc+', then the newspaper'],E=['12:15–1:00','Error notebook','Reread this week’s mistakes'],aw2='2 answers. '+d.aw,feb=d.i>=33;
+ if(d.i>141)return d.i==144?[['9:30–11:30','GS Paper I','Exam. Carry your admit card, photo ID and black pen. Follow the reporting time on the admit card.'],['2:30–4:30','CSAT Paper II','Exam. Start with the section you score best in.']]:[['9:30–11:30','Light revision','One-page sheets only'],['12:00–1:00','Error notebook','Read, do not solve'],['4:00–5:30','Light revision',d.i==142?'Polity and environment facts':'Maps and current affairs. Pack your documents.'],['10:00','Sleep','No new topics and no mocks']];
+ if(d.i<=81&&!d.w){
+  if(d.tests[0]=='F')return[Q0,['9:30–11:30','GS mock, exam timing',t[0]],['12:00–1:00','Check the GS test',err],['2:30–4:30','CSAT mock, exam timing',t[1]],['5:00–6:00','Optional',d.opt],['6:15–7:15','Answer writing',d.aw],['8:30–9:30','Check the CSAT test',d.cs],['10:00–12:00','Weekly revision',d.a[1]+'; '+d.b[1]],E];
+  return[[feb?'8:00–10:00':'9:00–11:00','Weekly revision, subject 1',d.a[1]],[feb?'10:30–12:30':'11:15–1:15','Weekly revision, subject 2',d.b[1]],['2:30–4:30','CSAT mock',t[0]],['5:00–6:00','Optional',d.opt],['6:15–7:15','Answer writing',d.aw],[feb?'8:30–9:30':'8:00–9:00','Check the CSAT test',d.cs],[feb?'10:00–11:00':'9:15–10:15','Current affairs','Revise this week’s news notes; update the error notebook'],...(feb?[['11:30–1:00','Practice','40 previous year questions on this week’s topics']]:[])]}
+ if(d.i<=81&&d.free)return[Q0,F0,['3:00–5:00',d.a[0],d.a[1]],['5:15–7:00',d.b[0],d.b[1]],['7:30–8:30','Optional',d.opt],['9:00–10:00','Answer writing',aw2],['10:15–11:15','CSAT',d.cs],['11:30–12:15','Practice','30 questions on today’s two topics'],['12:15–1:00','Same-day revision','Short notes on both topics from memory']];
+ const pr=t.length?['8:30–10:00','Mock test and checking',t[0]]:['8:30–10:00','Practice','40 previous year questions on today’s two topics; short notes'],sd='Write key points of both topics from memory';
+ if(d.i<=81)return feb?[['8:00–8:30','Quick revision',rc],['8:30–9:30','Newspaper','Note 5 points for prelims and 1 for mains'],['10:00–12:00',d.a[0],d.a[1]],['1:00–3:00',d.b[0],d.b[1]],['3:30–4:30','CSAT',d.cs],['5:00–6:00','Optional',d.opt],['6:15–7:15','Answer writing',aw2],pr,['10:30–11:45','Backlog','Targets missed from Monday to Thursday'],['12:15–1:00','Same-day revision',sd]]:[['9:00–9:30','Quick revision',d.i?rc:'Set up notebooks: notes, errors, current affairs'],['9:30–11:30',d.a[0],d.a[1]],['11:45–12:45','Newspaper','Note 5 points for prelims and 1 for mains'],['1:30–3:30',d.b[0],d.b[1]],['3:45–4:45','CSAT',d.cs],['5:15–6:15','Optional',d.opt],['6:30–7:30','Answer writing',aw2],pr,['10:15–10:45','Same-day revision',sd]];
+ const b1=j(d.bl[0]),b2=d.bl[1]?d.bl.slice(1).map(j).join('; '):'Second reading and previous year questions: '+d.bl[0][0].replace(/^[A-Z](?=[a-z])/,x=>x.toLowerCase());
+ if(d.i<92){if(!d.w)return[Q0,['9:30–11:00','Mock test and checking',t[0]],['11:15–1:30','Revision',b1],['2:30–4:30','CSAT mock',t[1]],['5:00–6:00','Optional',d.opt],['6:15–7:15','Answer writing',d.aw],['8:30–9:30','Check the CSAT test',d.cs],['10:00–12:00','Revision',b2],E];
+  return d.free?[Q0,F0,['3:00–5:30','Revision',b1],['5:45–7:15','Revision',b2],...(d.opt?[['7:45–8:45','Optional',d.opt],['9:15–10:15','Answer writing',aw2]]:[['7:45–10:15','Backlog','One-page sheets still pending']]),['10:30–12:00','Mock test and checking',t[0]],['12:15–1:00','CSAT',d.cs]]:[['8:00–10:30','Revision',b1],['11:00–1:00','Revision',b2],['2:00–3:00','CSAT',d.cs],['3:30–5:00','Mock test and checking',t[0]],['5:30–6:30','Optional',d.opt],['6:45–7:45','Answer writing',aw2],['9:00–10:00','Current affairs','This week’s news notes'],['10:30–12:00','Weak areas','Topics you could not recall today'],E]}
+ const ca=d.ca;
+ if(!d.w)return[Q0,['9:30–11:30','GS mock, exam timing',t[0]],['2:30–4:30','CSAT mock, exam timing',t[1]],['5:00–7:00','Check both tests',err],['8:00–9:45','Revision',b1],['10:15–12:00','Revision',b2],['12:15–1:00','Current affairs',ca]];
+ const two=d.tests.length>1;
+ if(!d.free)return[Q0,['9:30–11:30','Mock test and checking',t[0]],['11:45–1:45','Revision',b1],two?['2:30–4:30','CSAT mock',t[1]]:['2:30–4:30','Revision',b2],two?['5:00–7:00','Revision',b2]:['5:00–7:00','Weak areas','Weakest two topics from this week’s tests'],['8:00–9:00','Current affairs',ca],['9:30–10:30',two?'Check the CSAT test':'CSAT',d.cs],['11:30–1:00','Error notebook','Reread this week’s mistakes and redo those questions']];
+ if(d.tests[0]=='F')return[Q0,F0,['3:00–5:00','GS mock',t[0]],['5:15–6:15','Check the test',err],['6:45–8:45','Revision',b1],['9:30–11:30','Revision',b2],['11:45–1:00','CSAT and current affairs',d.cs+'. '+ca]];
+ return[Q0,F0,['3:00–4:30','Mock test and checking',t[0]],['4:45–6:45','Revision',b1],...(two?[['7:15–9:15','CSAT mock',t[1]],['9:45–11:45','Revision',b2],['12:00–1:00','Check the CSAT test',d.cs+'. '+ca]]:[['7:30–9:30','Revision',b2],['10:00–11:15','Current affairs',ca],['11:45–1:00','CSAT and error notebook',d.cs+'; redo this week’s mistakes']])]};
+const clock=s=>{let p=0;return s.map(x=>{const[a,b]=x[0].split('–');if(!b)return{m:1320,e:1320,l:a+' pm'};let m=min(a)%720;while(m<p)m+=720;let e=min(b)%720;while(e<m)e+=720;p=e;return{m,e,l:a+'–'+b+' '+(e%1440>=720?'pm':'am')}})};
+const $=x=>document.getElementById(x);let cur=0;
+const min=t=>{const[h,m]=t.split(':').map(Number);return h*60+m},len=s=>{const p=s[0].split('–');if(p.length<2||s[1]=='Free')return 0;const v=min(p[1])-min(p[0]);return v<0?v+720:v};
+const phase=d=>d.i>143?'Exam day':d.i>141?'Rest and light revision':d.rd?d.rd:d.w?'New topics':'Weekly revision';
+const notes={14:'UPSC notification is due today. Fill in the form this week.',34:'Last date to apply for Prelims 2027.'};
+const show=i=>{cur=Math.max(0,Math.min(144,i));const d=D[cur],s=slots(d),h=s.reduce((a,x)=>a+len(x),0)/60;
+ $('day').innerHTML=`<div class="nav"><button id="pv">Previous day</button><button id="nx">Next day</button></div><h2>${DN[d.w]}, ${sh(cur)}</h2><p class="s">${phase(d)}${cur<142?` · ${Math.round(h*4)/4} hours of study${d.to?` · ${d.to} mocks done by tonight`:''}`:''}</p>${notes[cur]?`<p class="note">${notes[cur]}</p>`:''}`+s.map((x,k)=>`<div class="slot${x[1]=='Free'?' free':''}"><time>${clock(s)[k].l}</time><div><b>${x[1]}</b>${x[2]}</div></div>`).join('');
+ $('pv').onclick=()=>{show(cur-1);$('pv').focus()};$('nx').onclick=()=>{show(cur+1);$('nx').focus()};
+ document.querySelectorAll('.g button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i==cur))};
+let h='',m=-1;D.forEach(d=>{const x=dt(d.i),n=x.getUTCMonth();if(n!=m){if(m>=0)h+='</div></div>';h+=`<div class="mon"><b>${MN[n]} ${x.getUTCFullYear()}</b><div class="g">`+(m<0?'MTWTFSS'.split('').map(z=>`<span>${z}</span>`).join(''):'')+'<i></i>'.repeat((d.w+6)%7);m=n}h+=`<button data-i="${d.i}" class="${d.tests.length||d.i==144?'t':''}" aria-label="${sh(d.i)}">${x.getUTCDate()}</button>`});
+$('cal').innerHTML=h+'</div></div><span style="font-size:14px">Pink bubbles are mock test days and the exam.</span>';
+$('cal').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);if(innerWidth<=820)$('day').scrollIntoView()}};
+$('facts').innerHTML=[[mock,'mock tests by 20 May'],['5','full revisions, one more than you asked for'],['1 hour','optional daily, to 30 March'],['1 hour','answer writing daily, to 30 March']].map(x=>`<div><strong>${x[0]}</strong>${x[1]}</div>`).join('');
+$('rounds').innerHTML=RD.map(x=>`<tr><td>${x[0]}</td><td>${sh(x[1])} to ${sh(x[1]+x[2].length-1)}</td><td>${x[3]}</td></tr>`).join('');
+$('mocks').innerHTML=[['30 Dec to 31 Mar',0,91],['April',92,121],['1 to 20 May',122,141],['Total',0,141]].map(([n,a,b])=>{const t=D.slice(a,b+1).flatMap(d=>d.tests),k=s=>t.filter(x=>s.includes(x)).length;return`<tr><td>${n}</td><td>${k('S')}</td><td>${k('F')}</td><td>${k('CH')}</td><td>${t.length}</td></tr>`}).join('');
+const wk=[];D.slice(0,142).forEach(d=>{const type=d.i<=81?0:1;let g=wk[wk.length-1];if(!g||d.w==1||g.type!=type||d.i==92)wk.push(g={type,d:[]});g.d.push(d)});
+const now=new Date(),ti0=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,30))/864e5),start=Math.max(0,Math.min(144,ti0));
+const cell=x=>`<b>${x[0]}:</b> ${x[1]}`;
+$('weeks').innerHTML=wk.map(g=>{const f=g.d[0].i,l=g.d[g.d.length-1].i,op=start>=f&&start<=l;const hd=g.type?['Date','Revise','Mock test','CSAT',f<91?'Answer writing and optional':'Current affairs']:['Date','GS subject 1','GS subject 2','CSAT','Answer writing','Optional','Mock test'];
+ return`<details${op?' open':''}><summary>${sh(f)} to ${sh(l)} <span>· ${[...new Set(g.d.map(phase))].join(', ')}</span></summary><div class="scroll"><table class="stack"><thead><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${g.d.map(d=>{const v=g.type?[d.bl.map(cell).join('<br>'),why(d).join('<br>'),d.cs,d.aw?d.aw+'<br>'+d.opt:d.ca||'Backlog']:[cell(d.a),cell(d.b),d.cs,d.aw,d.opt,why(d).join('<br>')||'None'];return'<tr>'+[DN[d.w].slice(0,3)+' '+sh(d.i),...v].map((x,k)=>`<td data-l="${hd[k]}">${x}</td>`).join('')+'</tr>'}).join('')}</tbody></table></div></details>`}).join('');
+$('all').onclick=e=>{const a=[...document.querySelectorAll('#weeks details')],o=a.some(x=>!x.open);a.forEach(x=>x.open=o);e.target.textContent=o?'Close all weeks':'Open all weeks'};
+const sub=(S,k)=>S.map(([s,t])=>{const x=D.filter(d=>d[k]&&d.w&&d[k][0]==s);return`<details><summary>${s} <span>· ${sh(x[0].i)} to ${sh(x[x.length-1].i)}, ${t.length} days</span></summary><ul class="tl">${x.map(d=>`<li><i>${sh(d.i)}</i>${d[k][1]}</li>`).join('')}</ul></details>`}).join('');
+const cs=(n,re)=>{const x=D.filter(d=>d.i<82&&d.cs.startsWith(n));return`<details><summary>CSAT ${re} <span>· ${x.length} days</span></summary><ul class="tl">${x.map(d=>`<li><i>${sh(d.i)}</i>${d.cs.replace(n+': ','')}</li>`).join('')}</ul></details>`};
+$('subs').innerHTML='<div>'+sub(S1,'a')+cs('Quant','quant')+cs('Reasoning','reasoning')+'</div><div>'+sub(S2,'b')+cs('Reading','reading comprehension')+'</div>';
+$('syl').innerHTML=[['GS: Current events','Newspaper or current affairs daily; news notes on Sundays; monthly issues from April'],['GS: History and national movement','Modern history; ancient and medieval history; art and culture'],['GS: Indian and world geography','Geography, including maps, population and resources'],['GS: Polity and governance','Polity, including Panchayati Raj, rights issues and public policy'],['GS: Economic and social development','Economy, including poverty and inclusion; schemes'],['GS: Environment, biodiversity, climate change','Environment'],['GS: General science','Science and technology'],['CSAT: Comprehension','Reading, every Friday and Saturday'],['CSAT: Interpersonal skills, decision making, problem solving','Reasoning, March topics'],['CSAT: Logical reasoning and mental ability','Reasoning, every Tuesday and Thursday'],['CSAT: Basic numeracy and data interpretation','Quant, every Monday and Wednesday'],['Mains GS I to IV and Essay','Answer writing: a different paper each weekday, essay on Sunday']].map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+show(start);
+window.__chk=()=>({days:D.length,mock,A:A.length,B:B.length,Q:Q.length,R:R.length,q,r,ti,late:D.filter(d=>clock(slots(d)).some(x=>x.m<(d.i<33||d.i>141?540:480)||x.e>(d.i<33||d.i>141?1439:1500))).map(d=>sh(d.i)),overlap:D.filter(d=>clock(slots(d)).some((x,k,a)=>k&&x.m<a[k-1].e)).map(d=>sh(d.i)),freeBad:D.filter(d=>d.free&&(clock(slots(d))[0].e>540||clock(slots(d))[2].m<900)).map(d=>sh(d.i)),testMissing:D.filter(d=>why(d).some(m=>!slots(d).some(s=>s[2]==m))).map(d=>sh(d.i)),blockMissing:D.filter(d=>d.bl&&d.bl.some(b=>!JSON.stringify(slots(d)).includes(b[1]))).map(d=>sh(d.i)),undef:D.filter(d=>/undefined|NaN/.test(JSON.stringify(slots(d)))).length,optaw:D.filter(d=>slots(d).some(s=>s[1]=='Optional'&&len(s)==60)&&slots(d).some(s=>s[1]=='Answer writing'&&len(s)==60)).length,hrs:[...new Set(D.slice(0,142).map(d=>Math.round(slots(d).reduce((a,x)=>a+len(x),0)/15)/4))],dm:D.filter(d=>/Decision|problem solving/.test(d.cs)).map(d=>sh(d.i))});
+}
+</script>
+
+</body>
+</html>
